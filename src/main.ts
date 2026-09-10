@@ -11,7 +11,6 @@ dotenv.config();
 
 import AppModule from './app.module';
 import Constants from './Core/Constant/constant.constant';
-import ValidationExceptionFilter from './Core/Exceptions/error.exception';
 import LoggerMiddleware from './Core/logger/logger.middleware';
 import RedisUtil from './Modules/Utils/redis.util';
 
@@ -51,8 +50,6 @@ async function bootstrap() {
       transform: true,
     }),
   );
-  app.useGlobalFilters(new ValidationExceptionFilter());
-
   if (Constants.PROD) app.use(new LoggerMiddleware().use);
 
   app.connectMicroservice<MicroserviceOptions>({

@@ -2,9 +2,10 @@
 import { ExceptionFilter, Catch, ArgumentsHost, NotFoundException, BadRequestException, HttpStatus, } from '@nestjs/common';
 import { Request, Response } from 'express';
 import { MongoServerError } from 'mongodb';
+import { I18nContext } from 'nestjs-i18n';
 
 import CustomExceptionFilter from '../Error/error-exception.error';
-// import { CommonMessage } from '../../Messages/index.message';
+import { CommonMessage } from '../Messages/index.message';
 import { formatDate } from 'src/Core/helpers/helper-functions.helper';
 import logger from 'src/Config/logger.config';
 import Constants from '../Constant/constant.constant';
@@ -19,11 +20,12 @@ export default class ValidationExceptionFilter implements ExceptionFilter {
         const request = ctx.getRequest<Request>();
         const response = ctx.getResponse<Response>();
         const isProd = Constants.PROD;
+        const i18n = I18nContext.current(host);
         console.log('exception: ', exception);
         if (response.headersSent) return;
 
         let status: number = HttpStatus.INTERNAL_SERVER_ERROR;
-        let message: string = "CommonMessage.SERVER_DOWN";
+        let message: string = CommonMessage.SERVER_DOWN;
         let fields: string[] | null = null;
         let details: string[] | null = null;
 
@@ -59,7 +61,7 @@ export default class ValidationExceptionFilter implements ExceptionFilter {
             appName: process.env.APP_NAME,
             timestamp: formatDate(new Date()),
             responseCode: status,
-            responseMessage: message,
+            responseMessage: i18n?.t(message) ?? message,
             fields: fields,
             details: details,
         };

@@ -1,7 +1,7 @@
 /* eslint-disable prettier/prettier */
 enum SuccessMockDataMessage {
-    CREATED = 'Mock data was received successfully',
-    FOUND = 'Mock data fetched successfully',
+    CREATED = 'mock-data.CREATED',
+    FOUND = 'mock-data.FOUND',
 };
 
 

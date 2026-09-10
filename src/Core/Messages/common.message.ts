@@ -1,6 +1,6 @@
 /* eslint-disable prettier/prettier */
 enum CommonMessage {
-    SERVER_DOWN = 'Internal server error',
+    SERVER_DOWN = 'common.SERVER_DOWN',
 };
 
 

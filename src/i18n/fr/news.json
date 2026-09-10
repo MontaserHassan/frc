@@ -1,0 +1,13 @@
+{
+    "NOT_CREATED": "L'actualité n'a pas été créée",
+    "NOT_UPDATED": "L'actualité n'a pas été mise à jour",
+    "NOT_DELETED": "L'actualité n'a pas été supprimée",
+    "NOT_FOUND": "Actualité introuvable",
+    "CREATED": "L'actualité a été créée avec succès",
+    "UPDATED": "Les données de l'actualité ont été mises à jour avec succès",
+    "DELETED": "L'actualité a été supprimée avec succès",
+    "GET_ONE_NEWS": "L'actualité a été récupérée avec succès",
+    "GET_ALL_NEWS": "Toutes les actualités ont été récupérées avec succès",
+    "GET_FOR_SLIDER": "Les actualités du diaporama ont été récupérées avec succès",
+    "NO_SLIDER_NEWS": "Aucune actualité n'est encore marquée pour le diaporama"
+}

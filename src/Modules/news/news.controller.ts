@@ -1,14 +1,13 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable prettier/prettier */
-import { Controller, Get, Post, Body, Patch, Param, Query, Delete, UseGuards, Request, Response, HttpStatus, } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Query, Delete, UseGuards, HttpStatus, } from '@nestjs/common';
 
 import NewsService from './news.service';
 import Util from 'src/Modules/Utils/util.util';
 import CustomExceptionFilter from 'src/Core/Error/error-exception.error';
-import SuccessResponse from 'src/Core/helpers/success-response.helper';
 import CreateNewsDto from './dto/create-news.dto';
 import UpdateNewsDto from './dto/update-news.dto';
-import { ErrorNewsMessage, SuccessNewsMessage } from './Messages/index.message'
+import { ErrorNewsMessage, SuccessNewsMessage } from './Messages/index.message';
 
 
 
@@ -19,111 +18,87 @@ export default class NewsController {
 
   @Post('/')
   @UseGuards()
-  async create(@Request() req, @Response() res, @Body() createNewsDto: CreateNewsDto, @Query('lang') lang: string) {
-    try {
-      const newNews = await this.newsService.create(createNewsDto);
-      if (!newNews) throw new CustomExceptionFilter(ErrorNewsMessage.NOT_CREATED, 400, ['news']);
-      return SuccessResponse.send(req, res, {
-        responseCode: HttpStatus.CREATED,
-        responseMessage: SuccessNewsMessage.CREATED,
-        data: {
-          news: newNews,
-        },
-      });
-    } catch (err) {
-      throw err;
+  async create(@Body() createNewsDto: CreateNewsDto,) {
+    const newNews = await this.newsService.create(createNewsDto);
+    if (!newNews) throw new CustomExceptionFilter(ErrorNewsMessage.NOT_CREATED, 400, ['news']);
+    return {
+      responseCode: HttpStatus.CREATED,
+      responseMessage: SuccessNewsMessage.CREATED,
+      data: {
+        news: newNews,
+      },
     };
   };
 
   @Get('/')
-  async findAll(@Request() req, @Response() res, @Query('lang') lang: string, @Query('page') page: number, @Query('limit') limit: number) {
-    try {
-      const totalDocuments = await this.newsService.totalDocuments();
-      const pagination = this.util.pagination(totalDocuments, Number(page), Number(limit));
-      const allNews = await this.newsService.findWithPagination(pagination.limit, pagination.skip);
-      return SuccessResponse.send(req, res, {
-        responseCode: HttpStatus.OK,
-        responseMessage: SuccessNewsMessage.GET_ALL_NEWS,
-        data: {
-          allNews: allNews,
-          currentPage: pagination.currentPage,
-          skip: pagination.skip,
-          limit: pagination.limit,
-          totalPages: pagination.totalPages,
-          totalDocuments: pagination.totalDocuments,
-        },
-      });
-    } catch (err) {
-      throw err;
+  async findAll(@Query('lang') lang: string, @Query('page') page: number, @Query('limit') limit: number) {
+    const totalDocuments = await this.newsService.totalDocuments();
+    const pagination = this.util.pagination(totalDocuments, Number(page), Number(limit));
+    const allNews = await this.newsService.findWithPagination(pagination.limit, pagination.skip);
+    return {
+      responseCode: HttpStatus.OK,
+      responseMessage: SuccessNewsMessage.GET_ALL_NEWS,
+      data: {
+        allNews: allNews,
+        currentPage: pagination.currentPage,
+        skip: pagination.skip,
+        limit: pagination.limit,
+        totalPages: pagination.totalPages,
+        totalDocuments: pagination.totalDocuments,
+      },
     };
   };
 
   @Get('/slider')
-  async findSlider(@Request() req, @Response() res, @Query('lang') lang: string,) {
-    try {
-      const sliderNews = await this.newsService.findByProps({ special: true });
-      return SuccessResponse.send(req, res, {
-        responseMessage: SuccessNewsMessage.GET_FOR_SLIDER,
-        responseCode: HttpStatus.OK,
-        data: {
-          news: sliderNews,
-          sliderLength: sliderNews.length,
-        },
-      });
-    } catch (err) {
-      throw err;
+  async findSlider(@Query('lang') lang: string,) {
+    const sliderNews = await this.newsService.findByProps({ special: true });
+    return {
+      responseMessage: sliderNews.length ? SuccessNewsMessage.GET_FOR_SLIDER : SuccessNewsMessage.NO_SLIDER_NEWS,
+      responseCode: HttpStatus.OK,
+      data: {
+        news: sliderNews,
+        sliderLength: sliderNews.length,
+      },
     };
   };
 
   @Get('/:newsId')
-  async findOne(@Request() req, @Response() res, @Param('newsId') newsId: string, @Query('lang') lang: string) {
-    try {
-      const news = await this.newsService.findById(newsId);
-      if (!news) throw new CustomExceptionFilter(ErrorNewsMessage.NOT_FOUND, 404, ['news']);
-      return SuccessResponse.send(req, res, {
-        responseMessage: SuccessNewsMessage.GET_ONE_NEWS,
-        responseCode: HttpStatus.OK,
-        data: {
-          news: news,
-        },
-      });
-    } catch (err) {
-      throw err;
+  async findOne(@Param('newsId') newsId: string,) {
+    const news = await this.newsService.findById(newsId);
+    if (!news) throw new CustomExceptionFilter(ErrorNewsMessage.NOT_FOUND, 404, ['news']);
+    return {
+      responseMessage: SuccessNewsMessage.GET_ONE_NEWS,
+      responseCode: HttpStatus.OK,
+      data: {
+        news: news,
+      },
     };
   };
 
   @Patch('/')
   @UseGuards()
-  async update(@Request() req, @Response() res, @Body() updateNewsDto: UpdateNewsDto, @Query('lang') lang: string) {
-    try {
-      const isMediaExisting = await this.newsService.findById(updateNewsDto.newsId);
-      if (!isMediaExisting) throw new CustomExceptionFilter(ErrorNewsMessage.NOT_FOUND, 404, ['news']);
-      updateNewsDto.media = updateNewsDto.media && updateNewsDto.media != 'null' ? updateNewsDto.media : isMediaExisting.media;
-      updateNewsDto.special = updateNewsDto.special ? updateNewsDto.special : isMediaExisting.special;
-      const updatedNews = await this.newsService.update(updateNewsDto);
-      return SuccessResponse.send(req, res, {
-        responseMessage: SuccessNewsMessage.UPDATED,
-        responseCode: HttpStatus.OK,
-        data: {
-          news: updatedNews,
-        },
-      });
-    } catch (err) {
-      throw err;
+  async update(@Body() updateNewsDto: UpdateNewsDto,) {
+    const isMediaExisting = await this.newsService.findById(updateNewsDto.newsId);
+    if (!isMediaExisting) throw new CustomExceptionFilter(ErrorNewsMessage.NOT_FOUND, 404, ['news']);
+    updateNewsDto.media = updateNewsDto.media && updateNewsDto.media != 'null' ? updateNewsDto.media : isMediaExisting.media;
+    updateNewsDto.special = updateNewsDto.special ? updateNewsDto.special : isMediaExisting.special;
+    const updatedNews = await this.newsService.update(updateNewsDto);
+    return {
+      responseMessage: SuccessNewsMessage.UPDATED,
+      responseCode: HttpStatus.OK,
+      data: {
+        news: updatedNews,
+      },
     };
   };
 
   @Delete('/:newsId')
-  async remove(@Request() req, @Response() res, @Param('newsId') newsId: string, @Query('lang') lang: string) {
-    try {
-      await this.newsService.remove(newsId);
-      return SuccessResponse.send(req, res, {
-        responseMessage: SuccessNewsMessage.DELETED,
-        responseCode: HttpStatus.OK,
-        data: {},
-      });
-    } catch (err) {
-      throw err;
+  async remove(@Param('newsId') newsId: string,) {
+    await this.newsService.remove(newsId);
+    return {
+      responseMessage: SuccessNewsMessage.DELETED,
+      responseCode: HttpStatus.OK,
+      data: {},
     };
   };
 

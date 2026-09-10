@@ -1,10 +1,10 @@
 /* eslint-disable prettier/prettier */
 enum SuccessUserMessage {
-    CREATED = 'User created successfully',
-    GET_ONE = 'User fetched successfully',
-    LOGIN = 'User logged in successfully',
-    LOGGED_OUT = 'User logged out successfully',
-    PROFILE = 'User profile fetched successfully'
+    CREATED = 'user.CREATED',
+    GET_ONE = 'user.GET_ONE',
+    LOGIN = 'user.LOGIN',
+    LOGGED_OUT = 'user.LOGGED_OUT',
+    PROFILE = 'user.PROFILE'
 };
 
 

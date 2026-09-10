@@ -1,9 +1,9 @@
 /* eslint-disable prettier/prettier */
 enum ErrorNewsMessage {
-    NOT_CREATED = 'News not created',
-    NOT_UPDATED = 'News not updated',
-    NOT_DELETED = 'News not deleted',
-    NOT_FOUND = 'News not found',
+    NOT_CREATED = 'news.NOT_CREATED',
+    NOT_UPDATED = 'news.NOT_UPDATED',
+    NOT_DELETED = 'news.NOT_DELETED',
+    NOT_FOUND = 'news.NOT_FOUND',
 };
 
 

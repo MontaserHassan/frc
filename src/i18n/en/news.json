@@ -1,0 +1,13 @@
+{
+    "NOT_CREATED": "News not created",
+    "NOT_UPDATED": "News not updated",
+    "NOT_DELETED": "News not deleted",
+    "NOT_FOUND": "News not found",
+    "CREATED": "News created successfully",
+    "UPDATED": "News Data updated successfully",
+    "DELETED": "News deleted successfully",
+    "GET_ONE_NEWS": "News Fetched successfully",
+    "GET_ALL_NEWS": "All News fetched successfully",
+    "GET_FOR_SLIDER": "News For Slider fetched successfully",
+    "NO_SLIDER_NEWS": "There is no news marked for the slider yet"
+}

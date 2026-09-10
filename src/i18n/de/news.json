@@ -1,0 +1,13 @@
+{
+    "NOT_CREATED": "Nachricht wurde nicht erstellt",
+    "NOT_UPDATED": "Nachricht wurde nicht aktualisiert",
+    "NOT_DELETED": "Nachricht wurde nicht gelöscht",
+    "NOT_FOUND": "Nachricht nicht gefunden",
+    "CREATED": "Nachricht erfolgreich erstellt",
+    "UPDATED": "Nachrichtendaten erfolgreich aktualisiert",
+    "DELETED": "Nachricht erfolgreich gelöscht",
+    "GET_ONE_NEWS": "Nachricht erfolgreich abgerufen",
+    "GET_ALL_NEWS": "Alle Nachrichten erfolgreich abgerufen",
+    "GET_FOR_SLIDER": "Slider-Nachrichten erfolgreich abgerufen",
+    "NO_SLIDER_NEWS": "Es gibt noch keine Nachrichten für den Slider"
+}

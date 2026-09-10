@@ -1,0 +1,13 @@
+{
+    "NOT_CREATED": "L'utilisateur n'a pas été créé",
+    "NOT_UPDATED": "L'utilisateur n'a pas été mis à jour",
+    "NOT_DELETED": "L'utilisateur n'a pas été supprimé",
+    "NOT_FOUND": "Utilisateur introuvable",
+    "EMAIL_OR_PASSWORD_INCORRECT": "E-mail ou mot de passe incorrect, veuillez réessayer",
+    "USER_ALREADY_LOGGED_IN": "L'utilisateur est déjà connecté",
+    "CREATED": "L'utilisateur a été créé avec succès",
+    "GET_ONE": "L'utilisateur a été récupéré avec succès",
+    "LOGIN": "L'utilisateur s'est connecté avec succès",
+    "LOGGED_OUT": "L'utilisateur s'est déconnecté avec succès",
+    "PROFILE": "Le profil de l'utilisateur a été récupéré avec succès"
+}
