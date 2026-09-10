@@ -83,6 +83,7 @@ async function bootstrap() {
     firstRunningTime = now;
     await redisUtil.setValue(FIRST_RUNNING_TIME_KEY, firstRunningTime);
   }
+  const lastUpdateTime = (await redisUtil.getValue(LAST_UPDATE_TIME_KEY)) || now;
   await redisUtil.setValue(LAST_UPDATE_TIME_KEY, now);
 
   Logger.verbose(
@@ -105,12 +106,10 @@ async function bootstrap() {
   Logger.log(`🌐 Application is running on: ${Constants.SERVER_URL}`, 'Server');
   Logger.log(`⏱️ Start Time: ${now}`, 'StartTime');
   Logger.log(`📅 First Running App Time: ${firstRunningTime}`, 'FirstRunningTime');
-  Logger.log(`🔄 Last Update App Time: ${now}`, 'LastUpdateTime');
+  Logger.log(`🔄 Last Update App Time: ${lastUpdateTime}`, 'LastUpdateTime');
   Logger.log(`🗄️  Connected to database: ${Constants.DB_URI}`, 'Database');
   Logger.log(`🧠 🔴 Redis Connection: ${Constants.REDIS_URL}`, 'Redis');
   Logger.log(`🐰 RabbitMQ Connection: ${Constants.RABBITMQ_URL} | Queue: ${Constants.RABBITMQ_QUEUE}`, 'RabbitMQ');
-  // put queues here
-
   Logger.log(`📧 Mailer Service: ${Constants.SMTP_HOST}:${Constants.SMTP_PORT} | Sender: ${Constants.SMTP_USERNAME}`, 'Mailer');
   Logger.log(`💳 Stripe Secret Key: ${Constants.STRIPE_SECRET_KEY ? 'Available' : 'Not Available'}`, 'Stripe');
   Logger.log(`📚  Swagger documentation available at: ${Constants.DOMAIN}:${Constants.PORT}/api-docs`, 'Swagger');
