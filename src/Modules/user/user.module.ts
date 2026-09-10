@@ -14,9 +14,9 @@ import UserRepository from './repository/user.repository';
 import TokenRepository from './repository/token.repository';
 import ProfilePictureRepository from './repository/profile-picture.repository';
 import AuthGuard from 'src/Guards/auth/auth.guard';
-import GoogleStrategy from './strategies/google.strategy';
-import FacebookStrategy from './strategies/facebook.strategy';
-import LinkedinStrategy from './strategies/linkedin.strategy';
+// import GoogleStrategy from './strategies/google.strategy';
+// import FacebookStrategy from './strategies/facebook.strategy';
+// import LinkedinStrategy from './strategies/linkedin.strategy';
 import { SessionSerializer } from 'src/Guards/passport.serializer';
 
 
@@ -29,7 +29,9 @@ import { SessionSerializer } from 'src/Guards/passport.serializer';
     PassportModule.register({ defaultStrategy: 'jwt', session: false, }),
   ],
   controllers: [UserController],
-  providers: [UserService, UserRepository, TokenRepository, ProfilePictureRepository, SessionSerializer, GoogleStrategy, FacebookStrategy, LinkedinStrategy, AuthGuard],
+  providers: [UserService, UserRepository, TokenRepository, ProfilePictureRepository, SessionSerializer,
+    // GoogleStrategy, FacebookStrategy, LinkedinStrategy,
+    AuthGuard],
   exports: [UserRepository, TokenRepository,],
 
 })

@@ -23,12 +23,6 @@ class News {
 
     @Prop({ type: Boolean, required: true, default: false, })
     special: boolean;
-
-    @Prop({ type: Date })
-    createdAt: Date;
-
-    @Prop({ type: Date })
-    updatedAt: Date;
 };
 
 

@@ -7,6 +7,7 @@ import ContactUsService from './contact-us.service';
 import ContactUsController from './contact-us.controller';
 import { ContactUS, ContactUSSchema } from './entities/contact-us.database';
 import EmailConsumer from './consumer/contact-us.consumer';
+import SaveMessageConsumer from './consumer/save-message-contact-us.consumer';
 
 
 
@@ -15,7 +16,7 @@ import EmailConsumer from './consumer/contact-us.consumer';
         ConfigModule.forRoot({ isGlobal: true, }),
         MongooseModule.forFeature([{ name: ContactUS.name, schema: ContactUSSchema }]),
     ],
-    controllers: [ContactUsController, EmailConsumer,],
+    controllers: [ContactUsController, EmailConsumer, SaveMessageConsumer,],
     providers: [ContactUsService,],
 })
 export default class ContactUsModule { };

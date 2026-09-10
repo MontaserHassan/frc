@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>We received your message</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      padding: 24px;
+    }
+
+    .box {
+      background: white;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 32px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .messageId {
+      color: #555;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h2>Thank you, {{userName}}</h2>
+    <p>We received your message and our team will get back to you soon.</p>
+    <p class="messageId">Reference number: {{messageId}}</p>
+    <hr />
+    <p><strong>Your message:</strong></p>
+    <p>{{content}}</p>
+  </div>
+
+</body>
+</html>

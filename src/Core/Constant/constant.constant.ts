@@ -22,6 +22,14 @@ const Constants = {
     REDIS_PORT: Number(process.env.REDIS_PORT),
     REDIS_URL: `redis://${process.env.PROD === '1' ? process.env.REDIS_HOST : process.env.APP_HOST}:${process.env.REDIS_PORT}`,
 
+    /* ############# rabbitmq requirements ############# **/
+    RABBITMQ_HOST: process.env.PROD === '1' ? process.env.RABBITMQ_HOST : process.env.APP_HOST,
+    RABBITMQ_PORT: Number(process.env.RABBITMQ_PORT),
+    RABBITMQ_USER: process.env.RABBITMQ_USER,
+    RABBITMQ_PASSWORD: process.env.RABBITMQ_PASSWORD,
+    RABBITMQ_QUEUE: String(process.env.RABBITMQ_QUEUE),
+    RABBITMQ_URL: `amqp://${process.env.RABBITMQ_USER}:${process.env.RABBITMQ_PASSWORD}@${process.env.PROD === '1' ? process.env.RABBITMQ_HOST : process.env.APP_HOST}:${process.env.RABBITMQ_PORT}`,
+
     /* Stripe requirements **/
     STRIPE_SECRET_KEY: process.env.STRIPE_SECRET_KEY,
 

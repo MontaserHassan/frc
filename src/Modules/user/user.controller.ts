@@ -83,7 +83,7 @@ export default class UserController {
         data: user,
       });
       console.log('user: ', user);
-      return res.redirect(`${Constants.SUCCEEDED_URL}/`)
+      return res.redirect(`${Constants.SUCCEEDED_URL}/`);
     } catch (error) {
       throw error;
     };

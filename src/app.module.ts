@@ -10,6 +10,7 @@ import UserModule from './Modules/user/user.module';
 import UtilModule from './Modules/Utils/util.module';
 import NewsModule from './Modules/news/news.module';
 import ContactUsModule from './Modules/contact-us/contact-us.module';
+import MockDataModule from './Modules/mock-data/mock-data.module';
 
 import AppController from './app.controller';
 import Constants from './Core/Constant/constant.constant';
@@ -26,6 +27,7 @@ import Constants from './Core/Constant/constant.constant';
     UserModule,
     NewsModule,
     ContactUsModule,
+    MockDataModule,
   ],
   controllers: [AppController],
   providers: [],

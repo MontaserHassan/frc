@@ -4,6 +4,7 @@ import * as dotenv from 'dotenv';
 import * as session from 'express-session';
 import * as passport from 'passport';
 import { Logger, ValidationPipe } from '@nestjs/common';
+import { MicroserviceOptions, Transport } from '@nestjs/microservices';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import * as bodyParser from 'body-parser';
 dotenv.config();
@@ -12,6 +13,10 @@ import AppModule from './app.module';
 import Constants from './Core/Constant/constant.constant';
 import ValidationExceptionFilter from './Core/Exceptions/error.exception';
 import LoggerMiddleware from './Core/logger/logger.middleware';
+import RedisUtil from './Modules/Utils/redis.util';
+
+const FIRST_RUNNING_TIME_KEY = 'app:first_running_time';
+const LAST_UPDATE_TIME_KEY = 'app:last_update_time';
 
 
 
@@ -50,6 +55,16 @@ async function bootstrap() {
 
   if (Constants.PROD) app.use(new LoggerMiddleware().use);
 
+  app.connectMicroservice<MicroserviceOptions>({
+    transport: Transport.RMQ,
+    options: {
+      urls: [Constants.RABBITMQ_URL],
+      queue: Constants.RABBITMQ_QUEUE,
+      queueOptions: { durable: true },
+    },
+  });
+  await app.startAllMicroservices();
+
   const documentConfig = new DocumentBuilder()
     .setTitle('FRC Web API')
     .setDescription('API documentation for FRC Web')
@@ -60,6 +75,15 @@ async function bootstrap() {
 
   const server = await app.listen(Constants.PORT);
   const address = server.address();
+
+  const redisUtil = app.get(RedisUtil);
+  const now = new Date().toLocaleString();
+  let firstRunningTime = await redisUtil.getValue(FIRST_RUNNING_TIME_KEY);
+  if (!firstRunningTime) {
+    firstRunningTime = now;
+    await redisUtil.setValue(FIRST_RUNNING_TIME_KEY, firstRunningTime);
+  }
+  await redisUtil.setValue(LAST_UPDATE_TIME_KEY, now);
 
   Logger.verbose(
     `
@@ -79,10 +103,16 @@ async function bootstrap() {
   Logger.log(`⚙️ 🧩 Server is listening on port: ${address.port}`, 'Port');
   Logger.log(`🛠️ 🏷️  Application Version: ${Constants.VERSION}`, 'AppVersion');
   Logger.log(`🌐 Application is running on: ${Constants.SERVER_URL}`, 'Server');
-  Logger.log(`⏱️ Start Time: ${new Date().toLocaleString()}`, 'StartTime');
-  Logger.log(`📅 First Running Time: ${new Date().toLocaleString()}`, 'FirstRunningTime');
+  Logger.log(`⏱️ Start Time: ${now}`, 'StartTime');
+  Logger.log(`📅 First Running App Time: ${firstRunningTime}`, 'FirstRunningTime');
+  Logger.log(`🔄 Last Update App Time: ${now}`, 'LastUpdateTime');
   Logger.log(`🗄️  Connected to database: ${Constants.DB_URI}`, 'Database');
   Logger.log(`🧠 🔴 Redis Connection: ${Constants.REDIS_URL}`, 'Redis');
+  Logger.log(`🐰 RabbitMQ Connection: ${Constants.RABBITMQ_URL} | Queue: ${Constants.RABBITMQ_QUEUE}`, 'RabbitMQ');
+  // put queues here
+
+  Logger.log(`📧 Mailer Service: ${Constants.SMTP_HOST}:${Constants.SMTP_PORT} | Sender: ${Constants.SMTP_USERNAME}`, 'Mailer');
+  Logger.log(`💳 Stripe Secret Key: ${Constants.STRIPE_SECRET_KEY ? 'Available' : 'Not Available'}`, 'Stripe');
   Logger.log(`📚  Swagger documentation available at: ${Constants.DOMAIN}:${Constants.PORT}/api-docs`, 'Swagger');
 
 };

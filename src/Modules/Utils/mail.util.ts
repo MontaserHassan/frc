@@ -31,7 +31,7 @@ export default class MailUtil {
             const phoneNumber = extraData?.phoneNumber;
             const messageId = extraData?.messageId;
             const content = extraData?.content;
-            const pathTemplate = path.resolve(__dirname, '../../../src/templates/', template);
+            const pathTemplate = path.resolve(__dirname, '../../../src/Templates/', template);
             const templateSource = fs.readFileSync(pathTemplate, 'utf-8');
             const compiledTemplate = Handlebars.compile(templateSource);
             const htmlContent = compiledTemplate({

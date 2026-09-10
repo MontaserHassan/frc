@@ -73,4 +73,14 @@ export default class RedisUtil {
         return data;
     };
 
+    async setValue(key: string, value: string) {
+        const result = await redisClient.set(key, value);
+        return result;
+    };
+
+    async getValue(key: string) {
+        const data = await redisClient.get(key);
+        return data;
+    };
+
 };

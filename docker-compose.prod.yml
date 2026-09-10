@@ -1,0 +1,99 @@
+version: "3.9"
+
+# Deployed on the server via:
+#   docker compose -f docker-compose.prod.yml pull <app|web>
+#   docker compose -f docker-compose.prod.yml up -d <app|web>
+# nginx (on the host) reverse-proxies to the app/web ports published below.
+# `app` is this repo's backend; `web` is built by the separate frontend repo's
+# own pipeline (see deploy/frontend-template/ for its Dockerfile + workflow).
+
+services:
+  app:
+    image: ghcr.io/montaserhassan/frc:latest
+    container_name: frc-app
+    restart: always
+    ports:
+      - "127.0.0.1:7777:7777"
+    env_file:
+      - ./.env
+    depends_on:
+      redis:
+        condition: service_healthy
+      mongo:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - my-network
+
+  web:
+    image: ghcr.io/montaserhassan/frc-web:latest
+    container_name: frc-web
+    restart: always
+    ports:
+      - "127.0.0.1:3000:80"
+    networks:
+      - my-network
+
+  redis:
+    image: redis:7
+    container_name: redis
+    restart: always
+    volumes:
+      - redis_data:/data
+    networks:
+      - my-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: rabbitmq
+    restart: always
+    env_file:
+      - ./.env
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - my-network
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  mongo:
+    image: mongo:latest
+    container_name: mongo-frc-system
+    restart: always
+    command: ["mongod", "--port", "27027"]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: pass
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - my-network
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep mongod || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+volumes:
+  redis_data:
+  mongo_data:
+  rabbitmq_data:
+
+networks:
+  my-network:
+    driver: bridge

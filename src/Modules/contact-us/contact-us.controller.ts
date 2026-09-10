@@ -20,14 +20,17 @@ export default class ContactUsController {
   async create(@Req() req: Request, @Res() res: Response, @Body() createContactUsDto: CreateContactUsDto) {
     try {
       const messageId = this.util.generateId();
+      createContactUsDto.messageId = messageId;
       const emailMessage = {
         email: createContactUsDto.email,
         userName: createContactUsDto.userName,
         phoneNumber: createContactUsDto.phoneNumber,
         messageId: messageId,
         content: createContactUsDto.content,
+        subject: `${SuccessContactUsMessage.CREATED} ${messageId}`,
+        template: 'contact-us-confirmation.html',
       };
-      await this.contactUSService.create(emailMessage);
+      await this.contactUSService.create(createContactUsDto, emailMessage);
       return SuccessResponse.send(req, res, {
         responseCode: HttpStatus.CREATED,
         responseMessage: `${SuccessContactUsMessage.CREATED} ${messageId}`,
