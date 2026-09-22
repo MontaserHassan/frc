@@ -48,7 +48,7 @@ export default class ValidationExceptionFilter implements ExceptionFilter {
             if (exception.code === 11000) {
                 message = exception.message;
             } else {
-                message = `This ${Object?.values(exception?.keyValue)?.join(', ')} value for key ${Object?.keys(exception?.keyPattern)?.join(', ')} already exists.` || exception.message;
+                message = `This ${Object?.values(exception?.keyValue)?.join(', ')} value for key ${Object?.keys(exception?.keyPattern)?.join(', ')} already exists.`;
             };
             status = HttpStatus.CONFLICT;
             details = exception.keyValue;

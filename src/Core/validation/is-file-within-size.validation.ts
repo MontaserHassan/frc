@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable prettier/prettier */
 import { registerDecorator, ValidationOptions, ValidationArguments } from 'class-validator';
 

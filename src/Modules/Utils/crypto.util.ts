@@ -7,7 +7,7 @@ export default class CryptoUtil {
 
     private readonly ENCRYPTION_KEY: Buffer;
     private readonly IV_LENGTH: number;
-    private readonly HASHING_KEY = process.env.HASHING_KEY as string;
+    private readonly HASHING_KEY = process.env.HASHING_KEY;
 
     constructor() {
         this.ENCRYPTION_KEY = Buffer.from(String(process.env.ENCRYPTION_KEY), 'hex');

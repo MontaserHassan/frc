@@ -20,7 +20,8 @@ const Constants = {
     /* ############# redis requirements ############# **/
     REDIS_HOST: process.env.PROD === '1' ? process.env.REDIS_HOST : process.env.APP_HOST,
     REDIS_PORT: Number(process.env.REDIS_PORT),
-    REDIS_URL: `redis://${process.env.PROD === '1' ? process.env.REDIS_HOST : process.env.APP_HOST}:${process.env.REDIS_PORT}`,
+    REDIS_PASSWORD: process.env.REDIS_PASSWORD,
+    REDIS_URL: `redis://${process.env.REDIS_PASSWORD ? `:${process.env.REDIS_PASSWORD}@` : ''}${process.env.PROD === '1' ? process.env.REDIS_HOST : process.env.APP_HOST}:${process.env.REDIS_PORT}`,
 
     /* ############# rabbitmq requirements ############# **/
     RABBITMQ_HOST: process.env.PROD === '1' ? process.env.RABBITMQ_HOST : process.env.APP_HOST,

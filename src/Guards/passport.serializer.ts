@@ -4,11 +4,14 @@ import { Injectable } from '@nestjs/common';
 
 @Injectable()
 export class SessionSerializer extends PassportSerializer {
-    serializeUser(user: any, done: Function) {
-        done(null, user);
-    }
+  serializeUser(user: any, done: (err: Error | null, user: any) => void) {
+    done(null, user);
+  }
 
-    deserializeUser(payload: any, done: Function) {
-        done(null, payload);
-    }
+  deserializeUser(
+    payload: any,
+    done: (err: Error | null, payload: any) => void,
+  ) {
+    done(null, payload);
+  }
 }

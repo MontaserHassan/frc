@@ -1,98 +1,162 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
+<div align="center">
+
+# ⚡ FRC API
+
+**Backend platform for FRC — built on NestJS 11**
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=00C7B7&center=true&vCenter=true&width=650&lines=Node.js+%2B+NestJS+11+%2B+TypeScript;MongoDB+%C2%B7+Redis+%C2%B7+RabbitMQ;JWT+%2B+Google%2FFacebook%2FLinkedIn+OAuth;Stripe+Payments+%C2%B7+Swagger+Docs" alt="Typing SVG" />
+
+<p>
+  <img src="https://img.shields.io/badge/status-active-2ea44f?style=flat-square" alt="status" />
+  <img src="https://img.shields.io/badge/license-UNLICENSED-lightgrey?style=flat-square" alt="license" />
+  <img src="https://img.shields.io/badge/node-%3E%3D18-339933?style=flat-square&logo=node.js&logoColor=white" alt="node" />
 </p>
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+</div>
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+---
 
-## Description
+## 📚 Table of Contents
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+- [Overview](#-overview)
+- [Tech Stack](#-tech-stack)
+- [Project Structure](#-project-structure)
+- [Getting Started](#-getting-started)
+- [Environment Variables](#-environment-variables)
+- [Available Scripts](#-available-scripts)
+- [Testing](#-testing)
+- [API Documentation](#-api-documentation)
+- [License](#-license)
 
-## Project setup
+---
 
-```bash
-$ npm install
+## 🔎 Overview
+
+FRC is a modular REST API built with **NestJS 11**. It handles authentication, user
+management, content, contact submissions, and payments behind a single versioned
+API surface (`/${API}/${API_VERSION}`), backed by **MongoDB**, **Redis**, and **RabbitMQ**.
+
+| Capability | Details |
+|---|---|
+| 🔐 Auth | JWT-based auth guard + Google, Facebook, LinkedIn OAuth (Passport) |
+| 🛡️ Authorization | Dedicated admin guard + per-provider social guards |
+| 👤 Users | Registration & profile management via repository pattern |
+| 📰 News | Content module for articles/updates |
+| 📬 Contact Us | Form submissions processed asynchronously via a queue consumer |
+| 💳 Payments | Stripe integration under `Modules/Utils` |
+| ✉️ Mail | Transactional email via Nodemailer |
+| 🌍 i18n | Localized API responses via `nestjs-i18n` |
+| 📊 Logging | Structured logging with Winston + response interceptors |
+| 📑 Docs | Live OpenAPI/Swagger UI at `/api-docs` |
+
+## 🧰 Tech Stack
+
+<div align="center">
+
+![NestJS](https://img.shields.io/badge/-NestJS-E0234E?style=flat-square&logo=nestjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![MongoDB](https://img.shields.io/badge/-MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
+![Redis](https://img.shields.io/badge/-Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
+![RabbitMQ](https://img.shields.io/badge/-RabbitMQ-FF6600?style=flat-square&logo=rabbitmq&logoColor=white)
+![Stripe](https://img.shields.io/badge/-Stripe-635BFF?style=flat-square&logo=stripe&logoColor=white)
+![Passport](https://img.shields.io/badge/-Passport.js-34E27A?style=flat-square&logo=passport&logoColor=white)
+![Docker](https://img.shields.io/badge/-Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Jest](https://img.shields.io/badge/-Jest-C21325?style=flat-square&logo=jest&logoColor=white)
+![Swagger](https://img.shields.io/badge/-Swagger-85EA2D?style=flat-square&logo=swagger&logoColor=black)
+
+</div>
+
+## 🗂️ Project Structure
+
+```text
+src/
+├── Core/                  # Cross-cutting concerns
+│   ├── Constant/           # Typed process.env accessors
+│   ├── Exceptions/         # Global ValidationExceptionFilter
+│   ├── Error/              # CustomExceptionFilter (HttpException wrapper)
+│   ├── Interceptors/       # Response formatting, logging
+│   └── validation/         # Custom class-validator decorators
+├── Guards/
+│   ├── auth/               # JWT auth guard
+│   ├── admin/              # Role-based admin guard
+│   └── social/             # Google, Facebook, LinkedIn guards
+└── Modules/
+    ├── user/                # Auth + profile (controller → service → repository)
+    ├── news/                # Content module
+    ├── contact-us/          # Contact form + queue consumer
+    ├── mock-data/           # Seed/mock data
+    └── Utils/               # Crypto, mail, payment, redis, token helpers
 ```
 
-## Compile and run the project
+Every module follows the same layout: `*.controller.ts` → `*.service.ts` → `repository/*.repository.ts`,
+plus `dto/`, `entities/` (Mongoose schemas), and `Messages/` (success/error constants).
+
+> Classes are exported as `export default class X {}` — keep new code consistent with this style.
+
+## 🚀 Getting Started
 
 ```bash
-# development
-$ npm run start
+# 1. Install dependencies
+npm install
 
-# watch mode
-$ npm run start:dev
+# 2. Configure environment
+cp .env.example .env
+# fill in required values — see src/Core/Constant/constant.constant.ts
 
-# production mode
-$ npm run start:prod
+# 3. Start local infrastructure
+docker-compose up redis mongo
+# redis-commander → http://localhost:8081
+# mongo-express   → http://localhost:8082
+
+# 4. Run the app
+npm run start:dev
 ```
 
-## Run tests
+The API is served at `http://localhost:${PORT}/${API}/${API_VERSION}`.
+
+## 🔑 Environment Variables
+
+| Group | Key variables |
+|---|---|
+| Server | `PORT`, `API`, `API_VERSION`, `APP_NAME`, `DOMAIN` |
+| Database | `DB_URI` |
+| Auth | `BEARER_SECRET`, `JWT_SECRET`, `EXPIRATION_DATE_PER_MINUTES` |
+| Redis | `REDIS_HOST`, `REDIS_PORT` |
+| RabbitMQ | `RABBITMQ_HOST`, `RABBITMQ_PORT`, `RABBITMQ_USER`, `RABBITMQ_PASSWORD`, `RABBITMQ_QUEUE` |
+| Stripe | `STRIPE_SECRET_KEY` |
+| Mail | `SERVICE`, `MAIL_PORT`, `SENDER_EMAIL`, `SENDER_PASSWORD` |
+| OAuth | `GOOGLE_*`, `FACEBOOK_*`, `LINKEDIN_*` client IDs/secrets/callbacks |
+
+See `.env.example` for the full list.
+
+## 📜 Available Scripts
+
+| Command | Description |
+|---|---|
+| `npm run start:dev` | Start in watch mode |
+| `npm run build` | Compile with `nest build` |
+| `npm run lint` | ESLint `--fix` over `src`, `test` |
+| `npm run format` | Format with Prettier |
+| `npm run test` | Run unit tests |
+| `npm run test:e2e` | Run end-to-end tests |
+| `npm run test:cov` | Generate coverage report |
+
+## 🧪 Testing
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+npm run test        # unit tests
+npm run test:e2e     # e2e tests
+npm run test:cov     # coverage
 ```
 
-## Deployment
+## 📑 API Documentation
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+Interactive Swagger UI is available at **`/api-docs`** once the server is running.
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+## 📄 License
 
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
+`UNLICENSED` — private/internal project.
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+---
 
-## Resources
-
-Check out a few resources that may come in handy when working with NestJS:
-
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+<div align="center">Built with NestJS ⚡</div>
