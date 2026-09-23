@@ -10,9 +10,9 @@ export default class SocialUserDto {
     @IsOptional({})
     providerId?: string;
 
-    @IsString()
+    @IsIn(['form', 'google', 'facebook', 'linkedin'])
     @IsOptional({})
-    provider?: string;
+    provider?: 'form' | 'google' | 'facebook' | 'linkedin';
 
     @IsEmail({}, { message: 'Invalid email address' })
     @IsOptional({ message: 'Email is required' })
