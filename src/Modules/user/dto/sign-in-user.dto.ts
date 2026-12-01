@@ -9,7 +9,7 @@ export default class SignInUserDto {
     @ApiProperty({ example: 'oH2Y2@example.com' })
     @IsEmail({}, { message: 'Invalid email address' })
     @IsNotEmpty({ message: 'Email is required' })
-    @Transform(({ value }) => value.trim().toLowerCase())
+    @Transform(({ value }) => typeof value === 'string' ? value.trim().toLowerCase() : value)
     email: string;
 
     @ApiProperty({ example: 'password' })

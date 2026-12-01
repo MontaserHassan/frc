@@ -1,5 +1,6 @@
 /* eslint-disable prettier/prettier */
 import { Controller, Get, Post, Body, UseGuards, Request, Response, HttpStatus, } from '@nestjs/common';
+import { Throttle } from '@nestjs/throttler';
 
 import UserService from './user.service';
 import JwtAuthGuard from 'src/Guards/auth/auth.guard';
@@ -12,17 +13,19 @@ import SignInUserDto from './dto/sign-in-user.dto';
 import SocialUserDto from './dto/social-user.dto';
 import { ApiAcceptedResponse, ApiBadRequestResponse, ApiBody, ApiOkResponse, ApiOperation, ApiResponse, ApiResponseProperty, ApiUnauthorizedResponse } from '@nestjs/swagger';
 import Constants from 'src/Core/Constant/constant.constant';
+import { UserRoutes } from 'src/Core/Routes/index.route';
 
 
 
-@Controller('user')
+@Controller(UserRoutes.BASE)
 export default class UserController {
 
   constructor(private readonly userService: UserService,) { };
 
   ///////////////////////////// form /////////////////////////////
 
-  @Post('/register')
+  @Post(UserRoutes.REGISTER)
+  @Throttle({ default: { limit: 5, ttl: 60_000 } })
   @ApiOperation({ summary: 'User register' })
   @ApiOkResponse({ description: SuccessUserMessage.CREATED })
   @ApiBadRequestResponse({ description: ErrorUserMessage.USER_ALREADY_LOGGED_IN })
@@ -39,7 +42,8 @@ export default class UserController {
     };
   };
 
-  @Post('/login')
+  @Post(UserRoutes.LOGIN)
+  @Throttle({ default: { limit: 5, ttl: 60_000 } }) // brute-force protection
   @ApiOperation({ summary: 'User login' })
   @ApiOkResponse({ description: SuccessUserMessage.LOGIN })
   @ApiUnauthorizedResponse({ description: ErrorUserMessage.EMAIL_OR_PASSWORD_INCORRECT })
@@ -56,12 +60,12 @@ export default class UserController {
 
   ///////////////////////////// google /////////////////////////////
 
-  @Get('/social/google')
+  @Get(UserRoutes.GOOGLE)
   @ApiOperation({ summary: 'Redirect to Google login' })
   @UseGuards(GoogleAuthGuard)
   googleAuth() { };
 
-  @Get('/social/google/callback')
+  @Get(UserRoutes.GOOGLE_CALLBACK)
   @ApiOperation({ summary: 'Google OAuth callback' })
   @UseGuards(GoogleAuthGuard)
   async addAndLoginGoogle(@Request() req, @Response({ passthrough: true }) res, @Body() socialUserDto: SocialUserDto,) {
@@ -72,12 +76,12 @@ export default class UserController {
 
   ///////////////////////////// facebook /////////////////////////////
 
-  @Get('/social/facebook')
+  @Get(UserRoutes.FACEBOOK)
   @ApiOperation({ summary: 'Redirect to Facebook login' })
   @UseGuards(FacebookAuthGuard)
   facebookAuth() { };
 
-  @Get('/social/facebook/callback')
+  @Get(UserRoutes.FACEBOOK_CALLBACK)
   @UseGuards(FacebookAuthGuard)
   async addAndLoginFacebook(@Body() socialUserDto: SocialUserDto,) {
     socialUserDto.provider = 'facebook';
@@ -91,12 +95,12 @@ export default class UserController {
 
   ///////////////////////////// linkedin /////////////////////////////
 
-  @Get('/social/linkedin')
+  @Get(UserRoutes.LINKEDIN)
   @ApiOperation({ summary: 'Redirect to Linkedin login' })
   @UseGuards(LinkedinAuthGuard)
   linkedinAuth() { };
 
-  @Get('/social/linkedin/callback')
+  @Get(UserRoutes.LINKEDIN_CALLBACK)
   @UseGuards(LinkedinAuthGuard)
   async addAndLoginLinkedin(@Body() socialUserDto: SocialUserDto,) {
     socialUserDto.provider = 'linkedin';
@@ -108,7 +112,7 @@ export default class UserController {
     };
   };
 
-  @Get('/profile')
+  @Get(UserRoutes.PROFILE)
   @UseGuards(JwtAuthGuard)
   async getProfiler(@Request() req,) {
     const user = await this.userService.getProfiler(req.user.userId);

@@ -10,14 +10,14 @@ export default class UpdateUserDto {
     @IsString({ message: 'First name must be a string' })
     @IsOptional({})
     @Matches(/^[a-zA-Z]{1,15}$/, { message: 'First name must contain only english letters', })
-    @Transform(({ value }) => value.trim().toLowerCase())
+    @Transform(({ value }) => typeof value === 'string' ? value.trim().toLowerCase() : value)
     readonly firstName?: string;
 
     @ApiProperty({ example: 'Hassan' })
     @IsString({ message: 'Last name must be a string' })
     @IsOptional({})
     @Matches(/^[a-zA-Z]{1,15}$/, { message: 'Last name must contain only english letters', })
-    @Transform(({ value }) => value.trim().toLowerCase())
+    @Transform(({ value }) => typeof value === 'string' ? value.trim().toLowerCase() : value)
     readonly lastName?: string;
 
     @IsString({})
@@ -28,7 +28,7 @@ export default class UpdateUserDto {
     @IsEmail({}, { message: 'Invalid email address' })
     @IsNotEmpty({ message: 'Email is required' })
     @MaxLength(50, { message: 'Email cannot be longer than 50 characters', })
-    @Transform(({ value }) => value.trim().toLowerCase())
+    @Transform(({ value }) => typeof value === 'string' ? value.trim().toLowerCase() : value)
     email?: string;
 
     @ApiProperty({ example: '+20' })

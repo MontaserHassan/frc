@@ -11,6 +11,10 @@ const Constants = {
     PROD: process.env.PROD === '1' ? true : false,
     API: process.env.API,
 
+    /* ############# rate limit ############# **/
+    RATE_LIMIT_TTL_SECONDS: Number(process.env.RATE_LIMIT_TTL_SECONDS) || 60,
+    RATE_LIMIT_MAX: Number(process.env.RATE_LIMIT_MAX) || 100,
+
     /* ############# token requirements ############# **/
     BEARER_SECRET: process.env.BEARER_SECRET,
     JWT_SECRET: process.env.JWT_SECRET,

@@ -11,7 +11,7 @@ export default class CreateNewsDto {
 
     @IsString({ message: 'News Data must be a string' })
     @IsNotEmpty({ message: 'News Data must not be empty' })
-    @Transform(({ value }) => value.trim())
+    @Transform(({ value }) => typeof value === 'string' ? value.trim() : value)
     newsData: string;
 
     @IsString({ message: 'Media must be a string' })
