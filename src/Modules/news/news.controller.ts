@@ -8,15 +8,16 @@ import CustomExceptionFilter from 'src/Core/Error/error-exception.error';
 import CreateNewsDto from './dto/create-news.dto';
 import UpdateNewsDto from './dto/update-news.dto';
 import { ErrorNewsMessage, SuccessNewsMessage } from './Messages/index.message';
+import { NewsRoutes } from 'src/Core/Routes/index.route';
 
 
 
-@Controller('news')
+@Controller(NewsRoutes.BASE)
 export default class NewsController {
 
   constructor(private readonly newsService: NewsService, private readonly util: Util) { };
 
-  @Post('/')
+  @Post(NewsRoutes.CREATE)
   @UseGuards()
   async create(@Body() createNewsDto: CreateNewsDto,) {
     const newNews = await this.newsService.create(createNewsDto);
@@ -30,7 +31,7 @@ export default class NewsController {
     };
   };
 
-  @Get('/')
+  @Get(NewsRoutes.GET_ALL)
   async findAll(@Query('lang') lang: string, @Query('page') page: number, @Query('limit') limit: number) {
     const totalDocuments = await this.newsService.totalDocuments();
     const pagination = this.util.pagination(totalDocuments, Number(page), Number(limit));
@@ -49,7 +50,7 @@ export default class NewsController {
     };
   };
 
-  @Get('/slider')
+  @Get(NewsRoutes.SLIDER)
   async findSlider(@Query('lang') lang: string,) {
     const sliderNews = await this.newsService.findByProps({ special: true });
     return {
@@ -62,7 +63,7 @@ export default class NewsController {
     };
   };
 
-  @Get('/:newsId')
+  @Get(NewsRoutes.GET_ONE)
   async findOne(@Param('newsId') newsId: string,) {
     const news = await this.newsService.findById(newsId);
     if (!news) throw new CustomExceptionFilter(ErrorNewsMessage.NOT_FOUND, 404, ['news']);
@@ -75,7 +76,7 @@ export default class NewsController {
     };
   };
 
-  @Patch('/')
+  @Patch(NewsRoutes.UPDATE)
   @UseGuards()
   async update(@Body() updateNewsDto: UpdateNewsDto,) {
     const isMediaExisting = await this.newsService.findById(updateNewsDto.newsId);
@@ -92,7 +93,7 @@ export default class NewsController {
     };
   };
 
-  @Delete('/:newsId')
+  @Delete(NewsRoutes.DELETE)
   async remove(@Param('newsId') newsId: string,) {
     await this.newsService.remove(newsId);
     return {

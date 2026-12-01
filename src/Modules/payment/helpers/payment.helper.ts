@@ -3,6 +3,7 @@ import { createHmac, timingSafeEqual } from 'crypto';
 import { HttpStatus } from '@nestjs/common';
 
 import Constants from 'src/Core/Constant/constant.constant';
+import { PaymentRoutes } from 'src/Core/Routes/index.route';
 import CustomExceptionFilter from 'src/Core/Error/error-exception.error';
 import { ErrorPaymentMessage } from '../Messages/index.message';
 
@@ -39,7 +40,7 @@ export const requestJson = async <T = any>(url: string, headers: Record<string, 
 };
 
 /** default server-to-server callback url for a gateway, e.g. https://api.frc.eg/api/v1/payment/webhook/paytabs */
-export const webhookUrl = (gateway: string): string => `${Constants.PAYMENT_WEBHOOK_BASE_URL}/payment/webhook/${gateway}`;
+export const webhookUrl = (gateway: string): string => `${Constants.PAYMENT_WEBHOOK_BASE_URL}/${PaymentRoutes.BASE}${PaymentRoutes.WEBHOOK.replace(':gateway', gateway)}`;
 
 export const hmacHex = (algorithm: 'sha256' | 'sha512', secret: string, data: string | Buffer): string => createHmac(algorithm, secret).update(data).digest('hex');
 

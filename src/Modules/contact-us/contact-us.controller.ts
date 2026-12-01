@@ -7,16 +7,17 @@ import Util from 'src/Modules/Utils/util.util';
 import ContactUsService from './contact-us.service';
 import CreateContactUsDto from './dto/create-contact-us.dto';
 import { SuccessContactUsMessage } from './Messages/index.message';
+import { ContactUsRoutes } from 'src/Core/Routes/index.route';
 
 
-@Controller('contact-us')
+@Controller(ContactUsRoutes.BASE)
 export default class ContactUsController {
   constructor(
     private readonly util: Util,
     private readonly contactUSService: ContactUsService,
   ) { };
 
-  @Post('/')
+  @Post(ContactUsRoutes.CREATE)
   @Throttle({ default: { limit: 3, ttl: 60_000 } }) // each message sends an email
   async create(@Body() createContactUsDto: CreateContactUsDto, @I18n() i18n: I18nContext) {
     const messageId = this.util.generateId();

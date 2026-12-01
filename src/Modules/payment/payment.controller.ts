@@ -11,15 +11,16 @@ import RefundPaymentDto from './dto/refund-payment.dto';
 import { PaymentGatewayType } from './enums/payment.enum';
 import CustomExceptionFilter from 'src/Core/Error/error-exception.error';
 import { ErrorPaymentMessage, SuccessPaymentMessage } from './Messages/index.message';
+import { PaymentRoutes } from 'src/Core/Routes/index.route';
 
 
 
-@Controller('payment')
+@Controller(PaymentRoutes.BASE)
 export default class PaymentController {
 
     constructor(private readonly paymentService: PaymentService) { };
 
-    @Get('/gateways')
+    @Get(PaymentRoutes.GATEWAYS)
     getGateways() {
         return {
             responseCode: HttpStatus.OK,
@@ -28,7 +29,7 @@ export default class PaymentController {
         };
     };
 
-    @Post('/checkout')
+    @Post(PaymentRoutes.CHECKOUT)
     @Throttle({ default: { limit: 10, ttl: 60_000 } })
     async checkout(@Body() createPaymentDto: CreatePaymentDto) {
         const { gateway, ...params } = createPaymentDto;
@@ -40,7 +41,7 @@ export default class PaymentController {
         };
     };
 
-    @Get('/:gateway/verify/:reference')
+    @Get(PaymentRoutes.VERIFY)
     async verify(@Param('gateway', new ParseEnumPipe(PaymentGatewayType)) gateway: PaymentGatewayType, @Param('reference') reference: string) {
         const verification = await this.paymentService.verifyPayment(gateway, reference);
         return {
@@ -50,7 +51,7 @@ export default class PaymentController {
         };
     };
 
-    @Post('/refund')
+    @Post(PaymentRoutes.REFUND)
     @UseGuards(AdminGuard)
     async refund(@Body() refundPaymentDto: RefundPaymentDto) {
         const refund = await this.paymentService.refund(refundPaymentDto.gateway, refundPaymentDto.reference, refundPaymentDto.amount);
@@ -62,7 +63,7 @@ export default class PaymentController {
     };
 
     /** public: called by Stripe / PayTabs / Paymob — authenticity is proven by the gateway's signature, not by a guard */
-    @Post('/webhook/:gateway')
+    @Post(PaymentRoutes.WEBHOOK)
     @SkipThrottle() // gateways retry in bursts from shared IPs; requests are authenticated by signature
     @SkipSanitize() // body must stay identical to what was signed
     @HttpCode(HttpStatus.OK)
