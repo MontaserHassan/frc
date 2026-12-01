@@ -1,3 +1,4 @@
 {
-    "SERVER_DOWN": "Interner Serverfehler"
+    "SERVER_DOWN": "Interner Serverfehler",
+    "TOO_MANY_REQUESTS": "Zu viele Anfragen, bitte versuchen Sie es später erneut"
 }

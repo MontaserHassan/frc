@@ -2,6 +2,7 @@
 import { ExceptionFilter, Catch, ArgumentsHost, NotFoundException, BadRequestException, HttpStatus, } from '@nestjs/common';
 import { Request, Response } from 'express';
 import { MongoServerError } from 'mongodb';
+import { ThrottlerException } from '@nestjs/throttler';
 import { I18nContext } from 'nestjs-i18n';
 
 import CustomExceptionFilter from '../Error/error-exception.error';
@@ -44,6 +45,9 @@ export default class ValidationExceptionFilter implements ExceptionFilter {
             message = Array.isArray(validationMessages) ? validationMessages[0] : validationMessages;
             fields = Array.isArray(validationMessages) ? validationMessages : [validationMessages];
             details = Array.isArray(validationMessages) ? validationMessages : [validationMessages];
+        } else if (exception instanceof ThrottlerException) {
+            status = HttpStatus.TOO_MANY_REQUESTS;
+            message = CommonMessage.TOO_MANY_REQUESTS;
         } else if (exception instanceof MongoServerError) {
             if (exception.code === 11000) {
                 message = exception.message;

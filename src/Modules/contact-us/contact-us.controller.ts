@@ -1,5 +1,6 @@
 /* eslint-disable prettier/prettier */
 import { Controller, Post, Body, HttpStatus, } from '@nestjs/common';
+import { Throttle } from '@nestjs/throttler';
 import { I18n, I18nContext } from 'nestjs-i18n';
 
 import Util from 'src/Modules/Utils/util.util';
@@ -16,6 +17,7 @@ export default class ContactUsController {
   ) { };
 
   @Post('/')
+  @Throttle({ default: { limit: 3, ttl: 60_000 } }) // each message sends an email
   async create(@Body() createContactUsDto: CreateContactUsDto, @I18n() i18n: I18nContext) {
     const messageId = this.util.generateId();
     createContactUsDto.messageId = messageId;

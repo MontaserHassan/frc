@@ -24,6 +24,8 @@ async function bootstrap() {
   // rawBody: payment webhooks verify signatures over the exact request bytes
   const app = await NestFactory.create<NestExpressApplication>(AppModule, { rawBody: true });
 
+  // behind nginx: trust only loopback / private-network proxies so req.ip is the real client and X-Forwarded-For can't be spoofed
+  app.set('trust proxy', 'loopback, uniquelocal');
   app.setGlobalPrefix(`${Constants.API}/${Constants.VERSION}`);
   app.useBodyParser('json', { limit: '20mb' });
   app.enableCors({ origin: '*', credentials: true });

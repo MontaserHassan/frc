@@ -1,6 +1,8 @@
 /* eslint-disable prettier/prettier */
 import { Body, Controller, Get, HttpCode, HttpStatus, Param, ParseEnumPipe, Post, RawBodyRequest, Req, UseGuards } from '@nestjs/common';
 import { Request } from 'express';
+import { SkipThrottle, Throttle } from '@nestjs/throttler';
+import SkipSanitize from 'src/Core/Security/skip-sanitize.decorator';
 
 import PaymentService from './payment.service';
 import AdminGuard from 'src/Guards/admin/admin.guard';
@@ -27,6 +29,7 @@ export default class PaymentController {
     };
 
     @Post('/checkout')
+    @Throttle({ default: { limit: 10, ttl: 60_000 } })
     async checkout(@Body() createPaymentDto: CreatePaymentDto) {
         const { gateway, ...params } = createPaymentDto;
         const session = await this.paymentService.createPayment(gateway, params);
@@ -60,6 +63,8 @@ export default class PaymentController {
 
     /** public: called by Stripe / PayTabs / Paymob — authenticity is proven by the gateway's signature, not by a guard */
     @Post('/webhook/:gateway')
+    @SkipThrottle() // gateways retry in bursts from shared IPs; requests are authenticated by signature
+    @SkipSanitize() // body must stay identical to what was signed
     @HttpCode(HttpStatus.OK)
     async webhook(@Param('gateway', new ParseEnumPipe(PaymentGatewayType)) gateway: PaymentGatewayType, @Req() request: RawBodyRequest<Request>) {
         if (!request.rawBody) throw new CustomExceptionFilter(ErrorPaymentMessage.MISSING_RAW_BODY, HttpStatus.BAD_REQUEST, [gateway]);

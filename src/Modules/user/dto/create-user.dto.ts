@@ -12,7 +12,7 @@ export default class CreateUserDto {
     @MinLength(1, { message: 'First name must be at least 1 characters long', })
     @MaxLength(15, { message: 'First name cannot be longer than 15 characters', })
     @Matches(/^[a-zA-Z]{1,15}$/, { message: 'First name must contain only english letters', })
-    @Transform(({ value }) => value.trim().toLowerCase())
+    @Transform(({ value }) => typeof value === 'string' ? value.trim().toLowerCase() : value)
     readonly firstName: string;
 
     @ApiProperty({ example: 'Hassan' })
@@ -21,7 +21,7 @@ export default class CreateUserDto {
     @MinLength(1, { message: 'Last name must be at least 1 characters long', })
     @MaxLength(15, { message: 'Last name cannot be longer than 15 characters', })
     @Matches(/^[a-zA-Z]{1,15}$/, { message: 'Last name must contain only english letters', })
-    @Transform(({ value }) => value.trim().toLowerCase())
+    @Transform(({ value }) => typeof value === 'string' ? value.trim().toLowerCase() : value)
     readonly lastName: string;
 
     @ApiProperty({ example: 'Montaser Hassan' })
@@ -33,7 +33,7 @@ export default class CreateUserDto {
     @IsEmail({}, { message: 'Invalid email address' })
     @IsNotEmpty({ message: 'Email is required' })
     @MaxLength(50, { message: 'Email cannot be longer than 50 characters', })
-    @Transform(({ value }) => value.trim().toLowerCase())
+    @Transform(({ value }) => typeof value === 'string' ? value.trim().toLowerCase() : value)
     email: string;
 
     @ApiProperty({ example: '+20' })

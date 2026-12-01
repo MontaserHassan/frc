@@ -16,17 +16,17 @@ export default class SocialUserDto {
 
     @IsEmail({}, { message: 'Invalid email address' })
     @IsOptional({ message: 'Email is required' })
-    @Transform(({ value }) => value.trim().toLowerCase())
+    @Transform(({ value }) => typeof value === 'string' ? value.trim().toLowerCase() : value)
     email?: string;
 
     @IsString({ message: 'First name must be a string' })
     @IsOptional()
-    @Transform(({ value }) => value?.trim())
+    @Transform(({ value }) => typeof value === 'string' ? value.trim() : value)
     firstName?: string;
 
     @IsString({ message: 'Last name must be a string' })
     @IsOptional()
-    @Transform(({ value }) => value?.trim())
+    @Transform(({ value }) => typeof value === 'string' ? value.trim() : value)
     lastName?: string;
 
     @IsString({ message: 'Avatar must be a string' })

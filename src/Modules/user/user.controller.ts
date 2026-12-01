@@ -1,5 +1,6 @@
 /* eslint-disable prettier/prettier */
 import { Controller, Get, Post, Body, UseGuards, Request, Response, HttpStatus, } from '@nestjs/common';
+import { Throttle } from '@nestjs/throttler';
 
 import UserService from './user.service';
 import JwtAuthGuard from 'src/Guards/auth/auth.guard';
@@ -23,6 +24,7 @@ export default class UserController {
   ///////////////////////////// form /////////////////////////////
 
   @Post('/register')
+  @Throttle({ default: { limit: 5, ttl: 60_000 } })
   @ApiOperation({ summary: 'User register' })
   @ApiOkResponse({ description: SuccessUserMessage.CREATED })
   @ApiBadRequestResponse({ description: ErrorUserMessage.USER_ALREADY_LOGGED_IN })
@@ -40,6 +42,7 @@ export default class UserController {
   };
 
   @Post('/login')
+  @Throttle({ default: { limit: 5, ttl: 60_000 } }) // brute-force protection
   @ApiOperation({ summary: 'User login' })
   @ApiOkResponse({ description: SuccessUserMessage.LOGIN })
   @ApiUnauthorizedResponse({ description: ErrorUserMessage.EMAIL_OR_PASSWORD_INCORRECT })
