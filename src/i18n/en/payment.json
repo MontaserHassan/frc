@@ -1,0 +1,15 @@
+{
+    "UNSUPPORTED_GATEWAY": "Unsupported payment gateway",
+    "GATEWAY_NOT_CONFIGURED": "Payment gateway is not configured",
+    "GATEWAY_ERROR": "Payment gateway returned an error",
+    "NOT_CREATED": "Payment could not be created",
+    "NOT_FOUND": "Payment not found",
+    "NOT_REFUNDABLE": "Payment cannot be refunded",
+    "CREATED": "Payment session created successfully",
+    "VERIFIED": "Payment status fetched successfully",
+    "REFUNDED": "Payment refunded successfully",
+    "GET_GATEWAYS": "Payment gateways fetched successfully",
+    "INVALID_SIGNATURE": "Invalid webhook signature",
+    "MISSING_RAW_BODY": "Webhook body could not be read",
+    "WEBHOOK_RECEIVED": "Webhook received"
+}
