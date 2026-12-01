@@ -1,0 +1,15 @@
+{
+    "UNSUPPORTED_GATEWAY": "Nicht unterstütztes Zahlungsgateway",
+    "GATEWAY_NOT_CONFIGURED": "Zahlungsgateway ist nicht konfiguriert",
+    "GATEWAY_ERROR": "Zahlungsgateway hat einen Fehler zurückgegeben",
+    "NOT_CREATED": "Zahlung konnte nicht erstellt werden",
+    "NOT_FOUND": "Zahlung nicht gefunden",
+    "NOT_REFUNDABLE": "Zahlung kann nicht erstattet werden",
+    "CREATED": "Zahlungssitzung erfolgreich erstellt",
+    "VERIFIED": "Zahlungsstatus erfolgreich abgerufen",
+    "REFUNDED": "Zahlung erfolgreich erstattet",
+    "GET_GATEWAYS": "Zahlungsgateways erfolgreich abgerufen",
+    "INVALID_SIGNATURE": "Ungültige Webhook-Signatur",
+    "MISSING_RAW_BODY": "Webhook-Inhalt konnte nicht gelesen werden",
+    "WEBHOOK_RECEIVED": "Webhook empfangen"
+}

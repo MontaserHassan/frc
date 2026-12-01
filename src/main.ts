@@ -1,12 +1,13 @@
 /* eslint-disable prettier/prettier */
+import { AddressInfo } from 'net';
 import { NestFactory } from '@nestjs/core';
 import * as dotenv from 'dotenv';
 import * as session from 'express-session';
 import * as passport from 'passport';
 import { Logger, ValidationPipe } from '@nestjs/common';
 import { MicroserviceOptions, Transport } from '@nestjs/microservices';
+import { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import * as bodyParser from 'body-parser';
 dotenv.config();
 
 import AppModule from './app.module';
@@ -20,10 +21,11 @@ const LAST_UPDATE_TIME_KEY = 'app:last_update_time';
 
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  // rawBody: payment webhooks verify signatures over the exact request bytes
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, { rawBody: true });
 
   app.setGlobalPrefix(`${Constants.API}/${Constants.VERSION}`);
-  app.use(bodyParser.json({ limit: '20mb' }));
+  app.useBodyParser('json', { limit: '20mb' });
   app.enableCors({ origin: '*', credentials: true });
 
   app.use(
@@ -71,7 +73,7 @@ async function bootstrap() {
   SwaggerModule.setup('api-docs', app, document);
 
   const server = await app.listen(Constants.PORT);
-  const address = server.address();
+  const address = server.address() as AddressInfo;
 
   const redisUtil = app.get(RedisUtil);
   const now = new Date().toLocaleString();

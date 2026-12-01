@@ -33,6 +33,23 @@ const Constants = {
 
     /* Stripe requirements **/
     STRIPE_SECRET_KEY: process.env.STRIPE_SECRET_KEY,
+    STRIPE_WEBHOOK_SECRET: process.env.STRIPE_WEBHOOK_SECRET,
+
+    /* Payment webhooks — public base url the gateways can reach (defaults to SERVER_URL) **/
+    PAYMENT_WEBHOOK_BASE_URL: process.env.PAYMENT_WEBHOOK_BASE_URL || `${process.env.DOMAIN}:${process.env.PORT}/${process.env.API}/${process.env.API_VERSION}`,
+
+    /* PayTabs requirements **/
+    PAYTABS_BASE_URL: process.env.PAYTABS_BASE_URL || 'https://secure.paytabs.sa',
+    PAYTABS_PROFILE_ID: process.env.PAYTABS_PROFILE_ID,
+    PAYTABS_SERVER_KEY: process.env.PAYTABS_SERVER_KEY,
+
+    /* Paymob requirements **/
+    PAYMOB_BASE_URL: process.env.PAYMOB_BASE_URL || 'https://accept.paymob.com',
+    PAYMOB_SECRET_KEY: process.env.PAYMOB_SECRET_KEY,
+    PAYMOB_PUBLIC_KEY: process.env.PAYMOB_PUBLIC_KEY,
+    PAYMOB_API_KEY: process.env.PAYMOB_API_KEY,
+    PAYMOB_INTEGRATION_ID: process.env.PAYMOB_INTEGRATION_ID,
+    PAYMOB_HMAC_SECRET: process.env.PAYMOB_HMAC_SECRET,
 
     /* Mailer requirements **/
     SMTP_HOST: process.env.SMTP_HOST,

@@ -1,0 +1,15 @@
+{
+    "UNSUPPORTED_GATEWAY": "Passerelle de paiement non prise en charge",
+    "GATEWAY_NOT_CONFIGURED": "La passerelle de paiement n'est pas configurée",
+    "GATEWAY_ERROR": "La passerelle de paiement a renvoyé une erreur",
+    "NOT_CREATED": "Le paiement n'a pas pu être créé",
+    "NOT_FOUND": "Paiement introuvable",
+    "NOT_REFUNDABLE": "Le paiement ne peut pas être remboursé",
+    "CREATED": "Session de paiement créée avec succès",
+    "VERIFIED": "Statut du paiement récupéré avec succès",
+    "REFUNDED": "Paiement remboursé avec succès",
+    "GET_GATEWAYS": "Passerelles de paiement récupérées avec succès",
+    "INVALID_SIGNATURE": "Signature du webhook invalide",
+    "MISSING_RAW_BODY": "Impossible de lire le corps du webhook",
+    "WEBHOOK_RECEIVED": "Webhook reçu"
+}
